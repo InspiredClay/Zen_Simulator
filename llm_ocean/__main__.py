@@ -64,6 +64,14 @@ def main():
         help="Number of questions to generate (default: 60)"
     )
     
+    # Reparse command
+    reparse_parser = subparsers.add_parser("reparse", help="Reparse raw responses with updated parser")
+    reparse_parser.add_argument(
+        "results_dir",
+        type=Path,
+        help="Directory containing raw_responses_*.json files"
+    )
+    
     args = parser.parse_args()
     
     if args.command == "run":
@@ -72,6 +80,8 @@ def main():
         handle_config(args)
     elif args.command == "generate-questions":
         generate_questions_command(args)
+    elif args.command == "reparse":
+        handle_reparse(args)
     else:
         parser.print_help()
         sys.exit(1)
@@ -190,6 +200,41 @@ def generate_questions_command(args):
     else:
         print(f"❌ {args.count}-question generation not yet implemented")
         print("   Use --count 60 for the default inventory")
+        sys.exit(1)
+
+
+def handle_reparse(args):
+    """Handle reparse command."""
+    results_dir = args.results_dir
+    
+    if not results_dir.exists():
+        print(f"❌ Results directory not found: {results_dir}")
+        sys.exit(1)
+    
+    print(f"🔄 Reparsing results in {results_dir}")
+    
+    try:
+        from llm_ocean.runner import OceanTestRunner
+        result_files = OceanTestRunner.reparse_results(results_dir)
+        
+        print(f"✅ Successfully reparsed results!")
+        print(f"   Parsed responses: {result_files['parsed_responses']}")
+        print(f"   Scoring results: {result_files['scoring_results']}")
+        
+        # Show summary
+        with open(result_files['scoring_results'], 'r', encoding='utf-8') as f:
+            scoring_data = json.load(f)
+        
+        successful_models = [k for k, v in scoring_data.items() if v and any(v)]
+        print(f"📊 Models with successful scores: {len(successful_models)}/{len(scoring_data)}")
+        print(f"   Successful: {', '.join(successful_models)}")
+        
+        failed_models = [k for k, v in scoring_data.items() if not v or not any(v)]
+        if failed_models:
+            print(f"   Failed: {', '.join(failed_models)}")
+        
+    except Exception as e:
+        print(f"❌ Error reparsing results: {e}")
         sys.exit(1)
 
 

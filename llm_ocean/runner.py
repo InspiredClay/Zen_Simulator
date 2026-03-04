@@ -312,6 +312,93 @@ class OceanTestRunner:
         logger.info(f"Exported results to {output_dir}")
         return exported_files
     
+    @staticmethod
+    def reparse_results(results_dir: Path) -> Dict[str, Path]:
+        """
+        Reparse raw responses in a results directory with updated parser.
+        
+        Args:
+            results_dir: Directory containing raw_responses_*.json
+            
+        Returns:
+            Dictionary with paths to new parsed and scoring files
+        """
+        from dataclasses import asdict
+        from llm_ocean.parsers.response_parser import ResponseParser
+        from llm_ocean.scoring.ocean_scorer import OceanScorer
+        from llm_ocean.prompts.template_manager import PromptTemplateManager
+        
+        # Find latest raw responses
+        raw_files = list(results_dir.glob("raw_responses_*.json"))
+        if not raw_files:
+            raise FileNotFoundError(f"No raw response files found in {results_dir}")
+        
+        latest_raw = max(raw_files, key=lambda f: f.stat().st_mtime)
+        
+        # Load raw responses
+        with open(latest_raw, 'r', encoding='utf-8') as f:
+            raw_data = json.load(f)
+        
+        # Load questions
+        template_dir = Path(__file__).parent / "prompts"
+        questions = PromptTemplateManager.load_questions(template_dir / "ocean_60.json")
+        
+        # Initialize parser and scorer
+        parser = ResponseParser(expected_question_count=60)
+        scorer = OceanScorer(questions)
+        
+        # Parse and score
+        parsed_data = {}
+        scoring_data = {}
+        
+        for model_name, runs in raw_data.items():
+            model_parsed_runs = []
+            model_scoring_runs = []
+            
+            for run in runs:
+                response_text = run['response_text']
+                result = parser.parse_response(response_text)
+                
+                parsed_run = {
+                    "success": result.success,
+                    "scores": result.scores,
+                    "raw_response": response_text,
+                    "error_message": result.error_message,
+                    "refusal_detected": result.refusal_detected,
+                    "format_violations": result.format_violations
+                }
+                model_parsed_runs.append(parsed_run)
+                
+                if result.success:
+                    try:
+                        ocean_result = scorer.score_responses(result.scores)
+                        model_scoring_runs.append(asdict(ocean_result))
+                    except Exception as e:
+                        logger.warning(f"Scoring failed for {model_name}: {e}")
+                        model_scoring_runs.append({})
+                else:
+                    model_scoring_runs.append({})
+            
+            parsed_data[model_name] = model_parsed_runs
+            scoring_data[model_name] = model_scoring_runs
+        
+        # Save new files with "reparsed" suffix
+        timestamp = latest_raw.name.split('_')[2].split('.')[0]
+        new_parsed_path = results_dir / f"parsed_responses_{timestamp}_reparsed.json"
+        new_scoring_path = results_dir / f"scoring_results_{timestamp}_reparsed.json"
+        
+        with open(new_parsed_path, 'w', encoding='utf-8') as f:
+            json.dump(parsed_data, f, indent=2)
+        
+        with open(new_scoring_path, 'w', encoding='utf-8') as f:
+            json.dump(scoring_data, f, indent=2)
+        
+        logger.info(f"Reparsed results saved to {results_dir}")
+        return {
+            "parsed_responses": new_parsed_path,
+            "scoring_results": new_scoring_path
+        }
+    
     async def run_full_pipeline(self, output_dir: Optional[Path] = None) -> Dict[str, Any]:
         """
         Run the complete testing pipeline.

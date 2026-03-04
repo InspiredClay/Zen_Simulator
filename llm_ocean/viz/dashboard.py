@@ -444,18 +444,45 @@ def show_visualize_results():
     
     # Model selection
     st.subheader("Model Selection")
-    selected_models = st.multiselect(
+    
+    # Get all models and models with scores
+    all_models = list(scoring_data.keys())
+    models_with_scores = list(model_scores.keys())
+    models_without_scores = [m for m in all_models if m not in models_with_scores]
+    
+    # Create display names with failure indicators
+    display_names = []
+    for model in all_models:
+        if model in models_without_scores:
+            display_names.append(f"{model} ❌ (failed)")
+        else:
+            display_names.append(model)
+    
+    # Map display names back to original names
+    display_to_original = {display: original for display, original in zip(display_names, all_models)}
+    
+    selected_display = st.multiselect(
         "Choose models to compare",
-        options=list(model_scores.keys()),
-        default=list(model_scores.keys())[:3] if model_scores else []
+        options=display_names,
+        default=[name for name in display_names if display_to_original[name] in models_with_scores]
     )
     
-    filtered_model_scores = {m: model_scores[m] for m in selected_models}
-    filtered_facet_scores = {m: facet_scores[m] for m in selected_models}
+    # Convert back to original model names
+    selected_models = [display_to_original[name] for name in selected_display]
     
-    if not filtered_model_scores:
-        st.warning("Select at least one model")
+    # Filter out models without scores and show warnings
+    valid_selected_models = [m for m in selected_models if m in models_with_scores]
+    failed_selected_models = [m for m in selected_models if m in models_without_scores]
+    
+    if failed_selected_models:
+        st.warning(f"The following models failed to produce valid scores and will be excluded: {', '.join(failed_selected_models)}")
+    
+    if not valid_selected_models:
+        st.warning("Select at least one model with valid scores")
         return
+    
+    filtered_model_scores = {m: model_scores[m] for m in valid_selected_models}
+    filtered_facet_scores = {m: facet_scores[m] for m in valid_selected_models}
     
     # Charts
     col1, col2 = st.columns(2)

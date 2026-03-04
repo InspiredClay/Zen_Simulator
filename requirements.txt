@@ -4,6 +4,7 @@ python-dotenv
 pandas
 plotly
 pyyaml
+pydantic
 five-factor-e
 jinja2
 aiohttp

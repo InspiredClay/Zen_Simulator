@@ -96,6 +96,22 @@ python -m llm_ocean run --config config.yaml --output results
 streamlit run llm_ocean/viz/dashboard.py
 ```
 
+### CLI Commands
+
+```bash
+# Generate a default configuration file
+python -m llm_ocean config generate
+
+# Run a benchmark with a configuration file
+python -m llm_ocean run --config config.yaml --output results
+
+# Reparse existing raw results with updated parser (e.g., after parser improvements)
+python -m llm_ocean reparse --raw-file raw_responses.json --output results_reparsed
+
+# View help for all commands
+python -m llm_ocean --help
+```
+
 ### 60-Question Selection Rationale
 
 The benchmark uses 60 questions selected from the IPIP-NEO-120 inventory:

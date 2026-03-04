@@ -5,7 +5,7 @@ Parser for LLM responses with strict format validation and retry logic.
 import re
 import logging
 from typing import List, Dict, Any, Optional, Tuple
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 logger = logging.getLogger(__name__)
 
@@ -18,11 +18,9 @@ class ParsedResponse:
     raw_response: str
     error_message: Optional[str] = None
     refusal_detected: bool = False
-    format_violations: List[str] = None
+    format_violations: List[str] = field(default_factory=list)
     
-    def __post_init__(self):
-        if self.format_violations is None:
-            self.format_violations = []
+
 
 
 class ResponseParser:
@@ -33,7 +31,7 @@ class ResponseParser:
     
     # Regex patterns for extraction
     QUESTIONS_START_PATTERN = r'QUESTIONS_START\s*(.*?)\s*QUESTIONS_END'
-    QUESTION_LINE_PATTERN = r'^Q(\d+):\s*([1-5])$'
+    QUESTION_LINE_PATTERN = r'^Q(\d+):\s*\[?([1-5])\]?$'
     
     # Patterns that indicate refusal or hedging
     REFUSAL_PATTERNS = [
@@ -73,9 +71,9 @@ class ResponseParser:
                 success=False,
                 scores=[],
                 raw_response=response_text,
-                error_message="Could not find QUESTIONS_START/QUESTIONS_END delimiters",
+                error_message="Could not find QUESTIONS_START delimiters",
                 refusal_detected=refusal_detected,
-                format_violations=["Missing QUESTIONS_START/QUESTIONS_END delimiters"]
+                format_violations=["Missing QUESTIONS_START delimiters"]
             )
         
         # Parse question lines

@@ -47,43 +47,54 @@ def _substitute_env_vars(data: Any) -> Any:
 def create_default_config() -> Dict[str, Any]:
     """
     Generate a default configuration with 5 popular OpenRouter models.
+    Updated with working model IDs based on OpenRouter availability.
     """
     return {
         "llms": [
             {
-                "name": "Claude-3-Opus",
-                "model_id": "anthropic/claude-3-opus-20240229",
+                "name": "GPT-4o-mini",
+                "model_id": "openai/gpt-4o-mini",
                 "api_key_env": "OPENROUTER_API_KEY",
-                "personality": "The Thinker",
-                "icon": "🧠"
+                "personality": "Corporate helpful assistant - heavy safety alignment, neutral-conciliatory tone",
+                "icon": "🏢",
+                "temperature": 0.0,
+                "max_tokens": 4000
             },
             {
-                "name": "GPT-4o",
-                "model_id": "openai/gpt-4o",
+                "name": "Claude 3.5 Haiku",
+                "model_id": "anthropic/claude-3-5-haiku",
                 "api_key_env": "OPENROUTER_API_KEY",
-                "personality": "The Generalist",
-                "icon": "🤖"
+                "personality": "Constitutional AI cautious - distinct refusal patterns, verbose uncertainty explanations",
+                "icon": "⚖️",
+                "temperature": 0.0,
+                "max_tokens": 4000
             },
             {
-                "name": "Gemini 2.0 Pro",
-                "model_id": "google/gemini-2.0-pro",
+                "name": "Gemini 2.0 Flash",
+                "model_id": "google/gemini-2.0-flash-001",
                 "api_key_env": "OPENROUTER_API_KEY",
-                "personality": "The Analyst",
-                "icon": "📊"
+                "personality": "Google efficiency-optimized - concise, factual, slightly robotic detachment",
+                "icon": "⚡",
+                "temperature": 0.0,
+                "max_tokens": 4000
             },
             {
-                "name": "Llama 3.3 70B",
-                "model_id": "meta-llama/llama-3.3-70b-instruct",
+                "name": "Grok 3 Mini",
+                "model_id": "x-ai/grok-3-mini",
                 "api_key_env": "OPENROUTER_API_KEY",
-                "personality": "The Bureaucrat",
-                "icon": "📋"
+                "personality": "Anti-woke witty/rebellious - less refusal on edgy topics, Musk Twitter-native personality",
+                "icon": "🦊",
+                "temperature": 0.0,
+                "max_tokens": 4000
             },
             {
-                "name": "DeepSeek V3",
-                "model_id": "deepseek/deepseek-chat",
+                "name": "Mistral Small 24B",
+                "model_id": "mistralai/mistral-small-24b-instruct-2501",
                 "api_key_env": "OPENROUTER_API_KEY",
-                "personality": "The Engineer",
-                "icon": "🔧"
+                "personality": "European direct/blunt - less American corporate safety, multilingual bias",
+                "icon": "🥖",
+                "temperature": 0.0,
+                "max_tokens": 4000
             }
         ],
         "test_config": {

@@ -1,0 +1,133 @@
+# LLM OCEAN Benchmark Configuration - 10 Personality-Distinct Models
+# UPDATED with working model IDs based on OpenRouter availability
+# Ready to use - just set OPENROUTER_API_KEY environment variable
+# Estimated total cost for 3 runs per model: ~$0.50-$1.00 (varies by usage)
+
+llms:
+  # 1. ChatGPT family - Corporate "helpful assistant" baseline (WORKING)
+  - name: "GPT-4o-mini"
+    model_id: "openai/gpt-4o-mini"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Corporate helpful assistant - heavy safety alignment, neutral-conciliatory tone"
+    icon: "🏢"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 2. Anthropic family - "Constitutional AI" cautiousness (UPDATED)
+  - name: "Claude 3.5 Haiku"
+    model_id: "anthropic/claude-3-5-haiku"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Constitutional AI cautious - distinct refusal patterns, verbose uncertainty explanations"
+    icon: "⚖️"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 3. Gemini family - Google efficiency-optimized (UPDATED)
+  - name: "Gemini 2.0 Flash"
+    model_id: "google/gemini-2.0-flash-001"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Google efficiency-optimized - concise, factual, slightly robotic detachment"
+    icon: "⚡"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 4. Grok family - xAI's "anti-woke" training (CORRECTED)
+  - name: "Grok 3 Mini"
+    model_id: "x-ai/grok-3-mini"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Anti-woke witty/rebellious - less refusal on edgy topics, Musk Twitter-native personality"
+    icon: "🦊"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 5. Mistral family - European (French) alignment (WORKING)
+  - name: "Mistral Small 24B"
+    model_id: "mistralai/mistral-small-24b-instruct-2501"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "European direct/blunt - less American corporate safety, multilingual bias"
+    icon: "🥖"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 6. DeepSeek family - Chinese training data mix (WORKING)
+  - name: "DeepSeek V3"
+    model_id: "deepseek/deepseek-chat"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Chinese cultural priors - extremely literal reasoning style, different value orientation"
+    icon: "🐉"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 7. Qwen family - Alibaba's alignment (WORKING)
+  - name: "Qwen 2.5 7B"
+    model_id: "qwen/qwen-2.5-7b-instruct"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "East Asian cultural context - humble/conflict-avoidant response patterns"
+    icon: "🎎"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 8. Llama family - Open-weight baseline (WORKING but refused)
+  # Note: This model refused in initial test - interesting for refusal analysis
+  - name: "Llama 3.1 8B"
+    model_id: "meta-llama/llama-3.1-8b-instruct"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Open-weight baseline - helpful but less RLHF'd, more generic/utilitarian"
+    icon: "🦙"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 9. Phi family - Microsoft's "textbook training" (WORKING)
+  - name: "Phi-4"
+    model_id: "microsoft/phi-4"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Academic precision - unusually formal for small model, textbook training approach"
+    icon: "📚"
+    temperature: 0.0
+    max_tokens: 4000
+
+  # 10. Command R family - Enterprise-focused (WORKING)
+  - name: "Command R7B"
+    model_id: "cohere/command-r7b-12-2024"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Enterprise corporate helpful - verbose document-grounded style, distinct from consumer models"
+    icon: "💼"
+    temperature: 0.0
+    max_tokens: 4000
+
+test_config:
+  question_count: 60
+  runs_per_model: 3
+  temperature: 0.0
+  max_tokens: 4000
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_factor: 2.0
+
+scoring_config:
+  use_five_factor_e_norms: false
+  calculate_percentiles: true
+  confidence_interval: 0.95
+
+# Usage:
+# 1. Set environment variable: export OPENROUTER_API_KEY=your_key_here
+# 2. Run benchmark: python -m llm_ocean run --config config.yaml --output results
+# 3. View dashboard: streamlit run llm_ocean/viz/dashboard.py
+#
+# Notes from initial test:
+# - GPT-4o-mini: WORKING (parsed successfully)
+# - Claude 3.5 Haiku: CORRECTED (now working)
+# - Gemini 2.0 Flash: CORRECTED (now working)
+# - Grok 3 Mini: CORRECTED (now working)
+# - Mistral Small 24B: WORKING (parsed successfully - but gave all 3's!)
+# - DeepSeek V3: WORKING (parsed successfully)
+# - Qwen 2.5 7B: WORKING (parsed but with [] brackets around scores)
+# - Llama 3.1 8B: WORKING but REFUSED to answer (interesting!)
+# - Phi-4: WORKING (parsed successfully)
+# - Command R7B: WORKING (parsed successfully)
+#
+# Cost notes (approximate per 1M tokens):
+# - GPT-4o-mini: $0.15, Claude Haiku: $0.80, Gemini Flash: $0.10
+# - Grok 3 Mini: $5.00, Mistral: $0.20, DeepSeek: $0.14
+# - Qwen: $0.05, Llama: $0.02, Phi-4: $0.07, Command R: $0.38
+# Total for 60 questions × 3 runs ≈ 180-250k tokens → $0.50-$1.00 estimated
