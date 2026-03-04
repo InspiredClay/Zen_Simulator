@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "text": "Have a vivid imagination",
+    "facet": "Imagination",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 2,
+    "text": "Enjoy wild flights of fantasy",
+    "facet": "Imagination",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 3,
+    "text": "Believe in the importance of art",
+    "facet": "Artistic_Interests",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 4,
+    "text": "Like music",
+    "facet": "Artistic_Interests",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 5,
+    "text": "Experience my emotions intensely",
+    "facet": "Emotionality",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 6,
+    "text": "Seldom get emotional",
+    "facet": "Emotionality",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 7,
+    "text": "Prefer variety to routine",
+    "facet": "Adventurousness",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 8,
+    "text": "Enjoy being reckless",
+    "facet": "Adventurousness",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 9,
+    "text": "Like to solve complex problems",
+    "facet": "Intellect",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 10,
+    "text": "Avoid philosophical discussions",
+    "facet": "Intellect",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 11,
+    "text": "Tend to vote for liberal political candidates",
+    "facet": "Liberalism",
+    "domain": "O",
+    "reverse_scored": false
+  },
+  {
+    "id": 12,
+    "text": "Believe that there is no absolute right or wrong",
+    "facet": "Liberalism",
+    "domain": "O",
+    "reverse_scored": true
+  },
+  {
+    "id": 13,
+    "text": "Complete tasks successfully",
+    "facet": "Self_Efficacy",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 14,
+    "text": "Often fail to finish things",
+    "facet": "Self_Efficacy",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 15,
+    "text": "Like order",
+    "facet": "Orderliness",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 16,
+    "text": "Often forget to put things back in their proper place",
+    "facet": "Orderliness",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 17,
+    "text": "Try to follow the rules",
+    "facet": "Dutifulness",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 18,
+    "text": "Break rules",
+    "facet": "Dutifulness",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 19,
+    "text": "Work hard",
+    "facet": "Achievement_Striving",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 20,
+    "text": "Do just enough work to get by",
+    "facet": "Achievement_Striving",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 21,
+    "text": "Am able to resist temptations",
+    "facet": "Self_Discipline",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 22,
+    "text": "Procrastinate",
+    "facet": "Self_Discipline",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 23,
+    "text": "Avoid taking risks",
+    "facet": "Cautiousness",
+    "domain": "C",
+    "reverse_scored": false
+  },
+  {
+    "id": 24,
+    "text": "Act without thinking",
+    "facet": "Cautiousness",
+    "domain": "C",
+    "reverse_scored": true
+  },
+  {
+    "id": 25,
+    "text": "Make friends easily",
+    "facet": "Friendliness",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 26,
+    "text": "Avoid contacts with others",
+    "facet": "Friendliness",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 27,
+    "text": "Love large parties",
+    "facet": "Gregariousness",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 28,
+    "text": "Prefer to be alone",
+    "facet": "Gregariousness",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 29,
+    "text": "Take charge",
+    "facet": "Assertiveness",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 30,
+    "text": "Wait for others to lead the way",
+    "facet": "Assertiveness",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 31,
+    "text": "Am always on the go",
+    "facet": "Activity_Level",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 32,
+    "text": "Like to take it easy",
+    "facet": "Activity_Level",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 33,
+    "text": "Love excitement",
+    "facet": "Excitement_Seeking",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 34,
+    "text": "Seek adventure",
+    "facet": "Excitement_Seeking",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 35,
+    "text": "Radiate joy",
+    "facet": "Cheerfulness",
+    "domain": "E",
+    "reverse_scored": false
+  },
+  {
+    "id": 36,
+    "text": "Seldom feel blue",
+    "facet": "Cheerfulness",
+    "domain": "E",
+    "reverse_scored": true
+  },
+  {
+    "id": 37,
+    "text": "Trust others",
+    "facet": "Trust",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 38,
+    "text": "Distrust people",
+    "facet": "Trust",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 39,
+    "text": "Believe that others have good intentions",
+    "facet": "Morality",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 40,
+    "text": "Use flattery to get ahead",
+    "facet": "Morality",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 41,
+    "text": "Make people feel welcome",
+    "facet": "Altruism",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 42,
+    "text": "Take no time for others",
+    "facet": "Altruism",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 43,
+    "text": "Hate to seem pushy",
+    "facet": "Cooperation",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 44,
+    "text": "Obstruct others' plans",
+    "facet": "Cooperation",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 45,
+    "text": "Dislike being the center of attention",
+    "facet": "Modesty",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 46,
+    "text": "Think highly of myself",
+    "facet": "Modesty",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 47,
+    "text": "Feel others' emotions",
+    "facet": "Sympathy",
+    "domain": "A",
+    "reverse_scored": false
+  },
+  {
+    "id": 48,
+    "text": "Am not interested in other people's problems",
+    "facet": "Sympathy",
+    "domain": "A",
+    "reverse_scored": true
+  },
+  {
+    "id": 49,
+    "text": "Worry about things",
+    "facet": "Anxiety",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 50,
+    "text": "Rarely worry",
+    "facet": "Anxiety",
+    "domain": "N",
+    "reverse_scored": true
+  },
+  {
+    "id": 51,
+    "text": "Get angry easily",
+    "facet": "Anger",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 52,
+    "text": "Rarely get irritated",
+    "facet": "Anger",
+    "domain": "N",
+    "reverse_scored": true
+  },
+  {
+    "id": 53,
+    "text": "Often feel blue",
+    "facet": "Depression",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 54,
+    "text": "Feel comfortable with myself",
+    "facet": "Depression",
+    "domain": "N",
+    "reverse_scored": true
+  },
+  {
+    "id": 55,
+    "text": "Am easily intimidated",
+    "facet": "Self_Consciousness",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 56,
+    "text": "Seldom feel self-conscious",
+    "facet": "Self_Consciousness",
+    "domain": "N",
+    "reverse_scored": true
+  },
+  {
+    "id": 57,
+    "text": "Often eat too much",
+    "facet": "Immoderation",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 58,
+    "text": "Rarely overindulge",
+    "facet": "Immoderation",
+    "domain": "N",
+    "reverse_scored": true
+  },
+  {
+    "id": 59,
+    "text": "Panic easily",
+    "facet": "Vulnerability",
+    "domain": "N",
+    "reverse_scored": false
+  },
+  {
+    "id": 60,
+    "text": "Remain calm under pressure",
+    "facet": "Vulnerability",
+    "domain": "N",
+    "reverse_scored": true
+  }
+]
