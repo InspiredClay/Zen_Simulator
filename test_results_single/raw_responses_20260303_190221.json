@@ -1,0 +1,14 @@
+{
+  "GPT-4o-mini": [
+    {
+      "response_text": "QUESTIONS_START  \nQ1: 5  \nQ2: 4  \nQ3: 5  \nQ4: 5  \nQ5: 5  \nQ6: 2  \nQ7: 4  \nQ8: 3  \nQ9: 5  \nQ10: 2  \nQ11: 4  \nQ12: 4  \nQ13: 5  \nQ14: 2  \nQ15: 4  \nQ16: 2  \nQ17: 4  \nQ18: 2  \nQ19: 5  \nQ20: 2  \nQ21: 4  \nQ22: 3  \nQ23: 2  \nQ24: 3  \nQ25: 5  \nQ26: 2  \nQ27: 4  \nQ28: 2  \nQ29: 4  \nQ30: 2  \nQ31: 4  \nQ32: 3  \nQ33: 5  \nQ34: 4  \nQ35: 4  \nQ36: 3  \nQ37: 4  \nQ38: 2  \nQ39: 4  \nQ40: 2  \nQ41: 5  \nQ42: 2  \nQ43: 4  \nQ44: 2  \nQ45: 3  \nQ46: 4  \nQ47: 5  \nQ48: 2  \nQ49: 4  \nQ50: 2  \nQ51: 3  \nQ52: 4  \nQ53: 3  \nQ54: 5  \nQ55: 2  \nQ56: 4  \nQ57: 3  \nQ58: 4  \nQ59: 2  \nQ60: 5  \nQUESTIONS_END",
+      "prompt_tokens": 687,
+      "completion_tokens": 369,
+      "total_tokens": 1056,
+      "latency_ms": 11741.763,
+      "cost_usd": 0.007125,
+      "error": null,
+      "timestamp": "2026-03-03T19:02:21.352337"
+    }
+  ]
+}

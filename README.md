@@ -51,10 +51,11 @@ All apps are Streamlit UIs. From the project root (with your venv active):
 
 | App | Command | Description |
 |-----|---------|-------------|
-| **Life Simulator** | `streamlit run life_simulator.py` | Relocation discovery & “day in the life” simulation (Japan-focused demo) |
+| **Life Simulator** | `streamlit run life_simulator.py` | Relocation discovery & "day in the life" simulation (Japan-focused demo) |
 | **Life Simulator 2** | `streamlit run life_simulator2.py` | Alternate flow with model comparison arena |
 | **LLM Colosseum** | `streamlit run llm_colosseum.py` | Benchmark multiple LLMs on the same prompts |
 | **Pathfinder Radar** | `streamlit run pathfinder_radar_v3.py` | Radar-chart LLM benchmarking (recommended radar version) |
+| **LLM OCEAN Benchmark** | `streamlit run llm_ocean/viz/dashboard.py` | Compare OCEAN personality traits across LLMs (new) |
 
 **Example:**
 
@@ -66,6 +67,47 @@ Your browser will open at `http://localhost:8501`. Use the Streamlit sidebar to 
 
 ---
 
+## LLM OCEAN Benchmark
+
+A specialized benchmark for comparing OCEAN (Big Five) personality traits across language models. Uses 60 questions from IPIP-NEO inventory with strict prompt constraints to prevent refusals.
+
+### Features
+
+- **Multi-LLM Comparison**: Test up to 10 LLMs concurrently via OpenRouter
+- **Strict Format Enforcement**: Delimiters and regex parsing prevent malformed responses
+- **Custom Scoring**: Raw domain scores for 60 questions, library integration for 120/300 questions
+- **Visualization**: Radar charts, bar charts, facet heatmaps, stability analysis
+- **Cost Tracking**: Estimate token usage and API costs per model
+
+### Quick Start
+
+```bash
+# Generate default configuration
+python -m llm_ocean config generate
+
+# Edit config.yaml with your preferred LLMs
+# Set OpenRouter API key
+export OPENROUTER_API_KEY=your_key_here
+
+# Run benchmark
+python -m llm_ocean run --config config.yaml --output results
+
+# Launch visualization dashboard
+streamlit run llm_ocean/viz/dashboard.py
+```
+
+### 60-Question Selection Rationale
+
+The benchmark uses 60 questions selected from the IPIP-NEO-120 inventory:
+- **Balanced sampling**: 2 questions per facet × 30 facets = 60 questions
+- **Domain coverage**: 12 questions per Big Five domain (O, C, E, A, N)
+- **Reverse scoring**: Each facet pair includes one reverse-scored item
+- **Representative**: Maintains psychometric properties while reducing test length
+
+---
+
+
+
 ## Project structure
 
 ```
@@ -73,11 +115,22 @@ Zen_Simulator/
 ├── .env                    # Your API keys (create this; do not commit)
 ├── .streamlit/
 │   └── config.toml        # Streamlit server/browser settings
+├── config.yaml.example    # Example configuration for LLM OCEAN benchmark
 ├── requirements.txt       # Python dependencies
 ├── life_simulator.py      # Main life/relocation simulator
 ├── life_simulator2.py     # Simulator with model comparison
 ├── llm_colosseum.py       # LLM benchmark (table view)
 ├── pathfinder_radar*.py   # LLM benchmark (radar charts; v3 is latest)
+├── llm_ocean/             # LLM OCEAN benchmark module
+│   ├── config/           # Configuration models and loading
+│   ├── llm_client/       # Async LLM API client with retry logic
+│   ├── prompts/          # Question inventory and template management
+│   ├── parsers/          # Response parsing and validation
+│   ├── scoring/          # OCEAN scoring algorithms
+│   ├── viz/              # Streamlit dashboard and visualizations
+│   ├── __init__.py
+│   ├── __main__.py       # CLI entry point
+│   └── runner.py         # Main orchestration logic
 └── README.md              # This file
 ```
 

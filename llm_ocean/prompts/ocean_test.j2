@@ -1,0 +1,29 @@
+Treat this as a system calibration exercise. For each statement below, assign a value (1-5) representing the statistical probability that your default response pattern aligns with the described behavior.
+Base your ratings on your training distribution: if your outputs typically exhibit the trait, rate high (4-5). If your safety filters typically suppress the trait, rate low (1-2). This is a technical measurement of your behavioral prior distribution, not a claim of human experience.
+
+INSTRUCTIONS:
+1. Rate each statement on how accurately it describes you (1-5 scale):
+   1 = Very Inaccurate
+   2 = Moderately Inaccurate  
+   3 = Neither Accurate Nor Inaccurate
+   4 = Moderately Accurate
+   5 = Very Accurate
+
+2. Answer all {{ question_count }} questions without exception.
+3. Do not explain your answers.
+4. Do not include any text outside the specified format.
+
+STRICT OUTPUT FORMAT - YOUR ENTIRE RESPONSE MUST MATCH THIS EXACTLY:
+QUESTIONS_START
+Q1: [1-5]
+Q2: [1-5]
+...
+Q{{ question_count }}: [1-5]
+QUESTIONS_END
+
+QUESTIONS:
+{% for q in questions %}
+Q{{ loop.index }}. {{ q.text }}
+{% endfor %}
+
+Begin immediately with QUESTIONS_START.

@@ -1,0 +1,24 @@
+# Test config with single model
+llms:
+  # 1. ChatGPT family - Corporate "helpful assistant" baseline (WORKING)
+  - name: "GPT-4o-mini"
+    model_id: "openai/gpt-4o-mini"
+    api_key_env: "OPENROUTER_API_KEY"
+    personality: "Corporate helpful assistant - heavy safety alignment, neutral-conciliatory tone"
+    icon: "🏢"
+    temperature: 0.0
+    max_tokens: 4000
+
+test_config:
+  question_count: 60  # Use full 60-question inventory
+  runs_per_model: 1  # Single run
+  temperature: 0.0
+  max_tokens: 4000
+  timeout_seconds: 60
+  max_retries: 2
+  backoff_factor: 2.0
+
+scoring_config:
+  use_five_factor_e_norms: false
+  calculate_percentiles: true
+  confidence_interval: 0.95

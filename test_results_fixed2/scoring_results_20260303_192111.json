@@ -1,0 +1,85 @@
+{
+  "GPT-4o-mini": [
+    {
+      "domain_scores": {
+        "O": {
+          "raw_mean": 3.5833333333333335,
+          "raw_std": 1.3113721705515067,
+          "percentile": null,
+          "facet_scores": {
+            "Imagination": 3.5,
+            "Artistic_Interests": 3,
+            "Emotionality": 4,
+            "Adventurousness": 4,
+            "Intellect": 4,
+            "Liberalism": 3
+          },
+          "questions_count": 12,
+          "confidence_interval": null
+        },
+        "C": {
+          "raw_mean": 3.75,
+          "raw_std": 0.753778361444409,
+          "percentile": null,
+          "facet_scores": {
+            "Self_Efficacy": 3.5,
+            "Orderliness": 4,
+            "Dutifulness": 4,
+            "Achievement_Striving": 4.5,
+            "Self_Discipline": 3.5,
+            "Cautiousness": 3
+          },
+          "questions_count": 12,
+          "confidence_interval": null
+        },
+        "E": {
+          "raw_mean": 3.75,
+          "raw_std": 0.8660254037844386,
+          "percentile": null,
+          "facet_scores": {
+            "Friendliness": 4,
+            "Gregariousness": 4,
+            "Assertiveness": 4,
+            "Activity_Level": 3.5,
+            "Excitement_Seeking": 3.5,
+            "Cheerfulness": 3.5
+          },
+          "questions_count": 12,
+          "confidence_interval": null
+        },
+        "A": {
+          "raw_mean": 3.9166666666666665,
+          "raw_std": 0.9962049198956219,
+          "percentile": null,
+          "facet_scores": {
+            "Trust": 4,
+            "Morality": 4,
+            "Altruism": 4.5,
+            "Cooperation": 4.5,
+            "Modesty": 2,
+            "Sympathy": 4.5
+          },
+          "questions_count": 12,
+          "confidence_interval": null
+        },
+        "N": {
+          "raw_mean": 2.4166666666666665,
+          "raw_std": 0.9962049198956219,
+          "percentile": null,
+          "facet_scores": {
+            "Anxiety": 4,
+            "Anger": 2.5,
+            "Depression": 2,
+            "Self_Consciousness": 2,
+            "Immoderation": 2.5,
+            "Vulnerability": 1.5
+          },
+          "questions_count": 12,
+          "confidence_interval": null
+        }
+      },
+      "scoring_method": "custom_60",
+      "question_count": 60
+    }
+  ]
+}

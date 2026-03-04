@@ -1,0 +1,38 @@
+llms:
+- name: Claude-3-Opus
+  model_id: anthropic/claude-3-opus-20240229
+  api_key_env: OPENROUTER_API_KEY
+  personality: The Thinker
+  icon: "\U0001F9E0"
+- name: GPT-4o
+  model_id: openai/gpt-4o
+  api_key_env: OPENROUTER_API_KEY
+  personality: The Generalist
+  icon: "\U0001F916"
+- name: Gemini 2.0 Pro
+  model_id: google/gemini-2.0-pro
+  api_key_env: OPENROUTER_API_KEY
+  personality: The Analyst
+  icon: "\U0001F4CA"
+- name: Llama 3.3 70B
+  model_id: meta-llama/llama-3.3-70b-instruct
+  api_key_env: OPENROUTER_API_KEY
+  personality: The Bureaucrat
+  icon: "\U0001F4CB"
+- name: DeepSeek V3
+  model_id: deepseek/deepseek-chat
+  api_key_env: OPENROUTER_API_KEY
+  personality: The Engineer
+  icon: "\U0001F527"
+test_config:
+  question_count: 60
+  runs_per_model: 3
+  temperature: 0.0
+  max_tokens: 4000
+  timeout_seconds: 60
+  max_retries: 3
+  backoff_factor: 2.0
+scoring_config:
+  use_five_factor_e_norms: false
+  calculate_percentiles: true
+  confidence_interval: 0.95

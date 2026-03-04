@@ -3,3 +3,9 @@ openai
 python-dotenv
 pandas
 plotly
+pyyaml
+five-factor-e
+jinja2
+aiohttp
+backoff
+scipy>=1.10  # optional for confidence intervals

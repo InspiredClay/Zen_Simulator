@@ -1,0 +1,6 @@
+model,run,domain,raw_mean,raw_std,percentile,scoring_method
+GPT-4o-mini,1,O,3.5833333333333335,1.3113721705515067,,custom_60
+GPT-4o-mini,1,C,3.75,0.753778361444409,,custom_60
+GPT-4o-mini,1,E,3.75,0.8660254037844386,,custom_60
+GPT-4o-mini,1,A,3.9166666666666665,0.9962049198956219,,custom_60
+GPT-4o-mini,1,N,2.4166666666666665,0.9962049198956219,,custom_60
